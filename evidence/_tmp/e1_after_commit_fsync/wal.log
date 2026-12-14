@@ -1,0 +1,13 @@
+{"crc": 390555437, "iso": "SI", "lsn": 1, "txn": 1, "type": "BEGIN"}
+{"crc": 2503319272, "key": "a", "lsn": 2, "new": 1, "old": null, "prev": 1, "txn": 1, "type": "UPDATE"}
+{"crc": 3548954632, "lsn": 3, "ts": 1, "txn": 1, "type": "COMMIT"}
+{"crc": 1755946513, "lsn": 4, "txn": 1, "type": "END"}
+{"crc": 3816784725, "iso": "SI", "lsn": 5, "txn": 2, "type": "BEGIN"}
+{"crc": 1193564073, "key": "b", "lsn": 6, "new": 2, "old": null, "prev": 5, "txn": 2, "type": "UPDATE"}
+{"crc": 4069699909, "iso": "SI", "lsn": 7, "txn": 3, "type": "BEGIN"}
+{"crc": 2443860998, "key": "c", "lsn": 8, "new": 3, "old": null, "prev": 7, "txn": 3, "type": "UPDATE"}
+{"active": [2, 3], "crc": 2603596691, "dump": "ckpt.json", "last_lsn": 8, "lsn": 9, "type": "CKPT"}
+{"crc": 2282854186, "lsn": 10, "ts": 2, "txn": 2, "type": "COMMIT"}
+{"crc": 2657776614, "lsn": 11, "prev": 8, "txn": 3, "type": "CLR", "undo_of": 8}
+{"crc": 3809041613, "lsn": 12, "reason": "recovery_undo", "txn": 3, "type": "ABORT"}
+{"crc": 2049553591, "lsn": 13, "txn": 3, "type": "END"}

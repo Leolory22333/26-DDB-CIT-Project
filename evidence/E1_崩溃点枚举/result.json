@@ -1,0 +1,192 @@
+{
+  "experiment": "E1 崩溃点枚举",
+  "cases": [
+    {
+      "name": "A-提交前崩溃",
+      "crash_point": "before_commit_wal",
+      "crash_after": 2,
+      "stages": 1,
+      "crash_exit": 9,
+      "expect": {
+        "a": 1
+      },
+      "actual": {
+        "a": 1
+      },
+      "uncommitted_left": [],
+      "clr_records": 2,
+      "pass": true,
+      "note": "T2 的 UPDATE 已落盘、COMMIT 未落盘：恢复后 T2 必须整体不可见",
+      "recovery": {
+        "total_ms": 4.449,
+        "analysis_ms": 3.437,
+        "redo_ms": 0.009,
+        "undo_ms": 0.984,
+        "redone": 0,
+        "undone": 2
+      }
+    },
+    {
+      "name": "B-提交后崩溃",
+      "crash_point": "after_commit_fsync",
+      "crash_after": 2,
+      "stages": 1,
+      "crash_exit": 9,
+      "expect": {
+        "a": 1,
+        "b": 2
+      },
+      "actual": {
+        "a": 1,
+        "b": 2
+      },
+      "uncommitted_left": [],
+      "clr_records": 1,
+      "pass": true,
+      "note": "COMMIT 已 fsync、内存尚未生效：恢复后 b 必须回来（持久性）",
+      "recovery": {
+        "total_ms": 3.847,
+        "analysis_ms": 2.852,
+        "redo_ms": 0.016,
+        "undo_ms": 0.957,
+        "redone": 1,
+        "undone": 1
+      }
+    },
+    {
+      "name": "C-应用后崩溃",
+      "crash_point": "after_apply",
+      "crash_after": 2,
+      "stages": 1,
+      "crash_exit": 9,
+      "expect": {
+        "a": 1,
+        "b": 2
+      },
+      "actual": {
+        "a": 1,
+        "b": 2
+      },
+      "uncommitted_left": [],
+      "clr_records": 1,
+      "pass": true,
+      "note": "版本已挂在内存链上但进程死掉：恢复靠日志重做",
+      "recovery": {
+        "total_ms": 3.902,
+        "analysis_ms": 2.803,
+        "redo_ms": 0.013,
+        "undo_ms": 1.076,
+        "redone": 1,
+        "undone": 1
+      }
+    },
+    {
+      "name": "D-检查点记录后崩溃",
+      "crash_point": "ckpt_after_record",
+      "crash_after": 1,
+      "stages": 1,
+      "crash_exit": 9,
+      "expect": {
+        "a": 1
+      },
+      "actual": {
+        "a": 1
+      },
+      "uncommitted_left": [],
+      "clr_records": 2,
+      "pass": true,
+      "note": "CKPT 记录落盘、数据转储未完成（模糊检查点）：退回到上一个可用的转储",
+      "recovery": {
+        "total_ms": 1.137,
+        "analysis_ms": 0.037,
+        "redo_ms": 0.018,
+        "undo_ms": 1.072,
+        "redone": 1,
+        "undone": 2
+      }
+    },
+    {
+      "name": "E-检查点转储后崩溃",
+      "crash_point": "ckpt_after_dump",
+      "crash_after": 1,
+      "stages": 1,
+      "crash_exit": 9,
+      "expect": {
+        "a": 1
+      },
+      "actual": {
+        "a": 1
+      },
+      "uncommitted_left": [],
+      "clr_records": 2,
+      "pass": true,
+      "note": "转储里有未提交的 b、c，恢复的撤销阶段必须把它们清掉",
+      "recovery": {
+        "total_ms": 4.558,
+        "analysis_ms": 3.385,
+        "redo_ms": 0.004,
+        "undo_ms": 1.158,
+        "redone": 0,
+        "undone": 2
+      }
+    },
+    {
+      "name": "F-重做阶段再崩溃",
+      "crash_point": "redo_step",
+      "crash_after": 1,
+      "stages": 2,
+      "crash_exit": 9,
+      "expect": {
+        "a": 1,
+        "b": 2
+      },
+      "actual": {
+        "a": 1,
+        "b": 2
+      },
+      "uncommitted_left": [],
+      "clr_records": 1,
+      "pass": true,
+      "note": "先造 B 现场，再在恢复的重做阶段硬退出；第二次恢复必须续做且结果一致",
+      "recovery": {
+        "total_ms": 0.993,
+        "analysis_ms": 0.128,
+        "redo_ms": 0.006,
+        "undo_ms": 0.853,
+        "redone": 1,
+        "undone": 1
+      }
+    },
+    {
+      "name": "G-撤销阶段再崩溃",
+      "crash_point": "undo_clr",
+      "crash_after": 1,
+      "stages": 2,
+      "crash_exit": 9,
+      "expect": {
+        "a": 1
+      },
+      "actual": {
+        "a": 1
+      },
+      "uncommitted_left": [],
+      "clr_records": 2,
+      "pass": true,
+      "note": "先造 A 现场，再在写了 1 条 CLR 之后硬退出；第二次恢复必须跳过已完成项",
+      "recovery": {
+        "total_ms": 1.416,
+        "analysis_ms": 0.208,
+        "redo_ms": 0.005,
+        "undo_ms": 1.194,
+        "redone": 0,
+        "undone": 1
+      }
+    }
+  ],
+  "pass": true,
+  "recovery_ms": {
+    "mean": 2.9,
+    "max": 4.558
+  },
+  "decision_rule": "已提交事务的写必须全部可见；未提交事务不得留下任何版本；每个崩溃点都必须退出码 9 且恢复后无半提交状态"
+}

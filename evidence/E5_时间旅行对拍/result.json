@@ -1,0 +1,214 @@
+{
+  "experiment": "E5 时间旅行对拍",
+  "points": 13,
+  "all_match": true,
+  "rows": [
+    {
+      "lsn": 4,
+      "engine": {
+        "acct:0": 100,
+        "acct:1": 50
+      },
+      "manual": {
+        "acct:0": 100,
+        "acct:1": 50
+      },
+      "match": true
+    },
+    {
+      "lsn": 9,
+      "engine": {
+        "acct:0": 100,
+        "acct:1": 101,
+        "acct:2": 51
+      },
+      "manual": {
+        "acct:0": 100,
+        "acct:1": 101,
+        "acct:2": 51
+      },
+      "match": true
+    },
+    {
+      "lsn": 19,
+      "engine": {
+        "acct:0": 53,
+        "acct:1": 101,
+        "acct:2": 102,
+        "acct:3": 103
+      },
+      "manual": {
+        "acct:0": 53,
+        "acct:1": 101,
+        "acct:2": 102,
+        "acct:3": 103
+      },
+      "match": true
+    },
+    {
+      "lsn": 30,
+      "engine": {
+        "acct:0": 104,
+        "acct:1": 105,
+        "acct:2": 55,
+        "acct:3": 103
+      },
+      "manual": {
+        "acct:0": 104,
+        "acct:1": 105,
+        "acct:2": 55,
+        "acct:3": 103
+      },
+      "match": true
+    },
+    {
+      "lsn": 40,
+      "engine": {
+        "acct:0": 57,
+        "acct:1": 105,
+        "acct:2": 106,
+        "acct:3": 107
+      },
+      "manual": {
+        "acct:0": 57,
+        "acct:1": 105,
+        "acct:2": 106,
+        "acct:3": 107
+      },
+      "match": true
+    },
+    {
+      "lsn": 51,
+      "engine": {
+        "acct:0": 108,
+        "acct:1": 109,
+        "acct:2": 59,
+        "acct:3": 107
+      },
+      "manual": {
+        "acct:0": 108,
+        "acct:1": 109,
+        "acct:2": 59,
+        "acct:3": 107
+      },
+      "match": true
+    },
+    {
+      "lsn": 56,
+      "engine": {
+        "acct:0": 108,
+        "acct:1": 109,
+        "acct:2": 110,
+        "acct:3": 60
+      },
+      "manual": {
+        "acct:0": 108,
+        "acct:1": 109,
+        "acct:2": 110,
+        "acct:3": 60
+      },
+      "match": true
+    },
+    {
+      "lsn": 66,
+      "engine": {
+        "acct:0": 112,
+        "acct:1": 62,
+        "acct:2": 110,
+        "acct:3": 111
+      },
+      "manual": {
+        "acct:0": 112,
+        "acct:1": 62,
+        "acct:2": 110,
+        "acct:3": 111
+      },
+      "match": true
+    },
+    {
+      "lsn": 77,
+      "engine": {
+        "acct:0": 112,
+        "acct:1": 113,
+        "acct:2": 114,
+        "acct:3": 64
+      },
+      "manual": {
+        "acct:0": 112,
+        "acct:1": 113,
+        "acct:2": 114,
+        "acct:3": 64
+      },
+      "match": true
+    },
+    {
+      "lsn": 87,
+      "engine": {
+        "acct:0": 116,
+        "acct:1": 66,
+        "acct:2": 114,
+        "acct:3": 115
+      },
+      "manual": {
+        "acct:0": 116,
+        "acct:1": 66,
+        "acct:2": 114,
+        "acct:3": 115
+      },
+      "match": true
+    },
+    {
+      "lsn": 97,
+      "engine": {
+        "acct:0": 116,
+        "acct:1": 117,
+        "acct:2": 118,
+        "acct:3": 68
+      },
+      "manual": {
+        "acct:0": 116,
+        "acct:1": 117,
+        "acct:2": 118,
+        "acct:3": 68
+      },
+      "match": true
+    },
+    {
+      "lsn": 107,
+      "engine": {
+        "acct:0": 69,
+        "acct:1": 117,
+        "acct:2": 118,
+        "acct:3": 119,
+        "tmp:0": 7
+      },
+      "manual": {
+        "acct:0": 69,
+        "acct:1": 117,
+        "acct:2": 118,
+        "acct:3": 119,
+        "tmp:0": 7
+      },
+      "match": true
+    },
+    {
+      "lsn": 108,
+      "engine": {
+        "acct:0": 69,
+        "acct:1": 117,
+        "acct:2": 118,
+        "acct:3": 119,
+        "tmp:0": 7
+      },
+      "manual": {
+        "acct:0": 69,
+        "acct:1": 117,
+        "acct:2": 118,
+        "acct:3": 119,
+        "tmp:0": 7
+      },
+      "match": true
+    }
+  ],
+  "pass": true
+}

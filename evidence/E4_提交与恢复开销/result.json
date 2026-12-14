@@ -1,0 +1,56 @@
+{
+  "experiment": "E4 提交与恢复开销",
+  "commit_latency": {
+    "fsync": {
+      "n": 300,
+      "p50": 1.102,
+      "p99": 1.907,
+      "mean": 1.148
+    },
+    "nosync": {
+      "n": 300,
+      "p50": 0.042,
+      "p99": 0.199,
+      "mean": 0.05
+    }
+  },
+  "recovery_scale": [
+    {
+      "updates": 1000,
+      "wal_records": 1375,
+      "wal_bytes": 137250,
+      "recover_ms": 15.208,
+      "analysis_ms": 0.442,
+      "redo_ms": 1.61,
+      "undone": 0
+    },
+    {
+      "updates": 4000,
+      "wal_records": 5500,
+      "wal_bytes": 565015,
+      "recover_ms": 77.845,
+      "analysis_ms": 4.958,
+      "redo_ms": 13.989,
+      "undone": 0
+    },
+    {
+      "updates": 16000,
+      "wal_records": 22000,
+      "wal_bytes": 2321053,
+      "recover_ms": 367.964,
+      "analysis_ms": 21.51,
+      "redo_ms": 131.478,
+      "undone": 0
+    },
+    {
+      "updates": 64000,
+      "wal_records": 88000,
+      "wal_bytes": 9448433,
+      "recover_ms": 3306.46,
+      "analysis_ms": 19.871,
+      "redo_ms": 2626.023,
+      "undone": 0
+    }
+  ],
+  "pass": true
+}

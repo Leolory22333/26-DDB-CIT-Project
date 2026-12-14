@@ -1,0 +1,45 @@
+{
+  "experiment": "E2 写偏差",
+  "modes": {
+    "si": {
+      "mode": "si",
+      "results": {
+        "2": "committed",
+        "3": "committed"
+      },
+      "state": {
+        "x": 40,
+        "y": 40
+      },
+      "sum": 80,
+      "invariant_ok": false
+    },
+    "ser": {
+      "mode": "ser",
+      "results": {
+        "2": "committed",
+        "3": "aborted"
+      },
+      "state": {
+        "x": 40,
+        "y": 100
+      },
+      "sum": 140,
+      "invariant_ok": true
+    },
+    "lock": {
+      "mode": "lock",
+      "results": {
+        "3": "business_refuse"
+      },
+      "state": {
+        "x": 40,
+        "y": 100
+      },
+      "sum": 140,
+      "invariant_ok": true
+    }
+  },
+  "condition": "两个事务在各自快照里都读到 x=100、y=100；各自只写一个账户；提交时的冲突检测只看写集，不看读集",
+  "pass": true
+}

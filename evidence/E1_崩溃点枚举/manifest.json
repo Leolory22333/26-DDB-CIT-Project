@@ -1,0 +1,18 @@
+{
+  "evidence": "E1_崩溃点枚举",
+  "created": "2026-12-11T13:46:02+0800",
+  "command": "python run.py --exp 1",
+  "sha256_result": "efe75c8f48d2a01ae5f95b12dd38652411a08d7140a8e70c6211df8eeec8bcfa",
+  "passed": true,
+  "figures": [
+    "arch.png",
+    "asof.png",
+    "commit_latency.png",
+    "crash_cases.png",
+    "recovery_scale.png",
+    "recovery_trace.png",
+    "version_chain.png",
+    "wal_format.png",
+    "write_skew.png"
+  ]
+}

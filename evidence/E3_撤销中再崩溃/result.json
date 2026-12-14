@@ -1,0 +1,41 @@
+{
+  "experiment": "E3 撤销中再崩溃",
+  "crash_exit": 9,
+  "clr_after_first_crash": 1,
+  "clr_final": 2,
+  "undo_of": [
+    6,
+    8
+  ],
+  "duplicate_undo": false,
+  "state_after_second": {
+    "a": 1
+  },
+  "state_after_third": {
+    "a": 1
+  },
+  "wal_len_after_second": 15,
+  "wal_len_after_third": 15,
+  "recovery": {
+    "analysis_ms": 0.641,
+    "redo_ms": 0.007,
+    "undo_ms": 3.626,
+    "total_ms": 4.327,
+    "base_lsn": 9,
+    "active": [
+      2,
+      3
+    ],
+    "redone": 0,
+    "undone": 1,
+    "state": {
+      "a": 1
+    },
+    "stats": {
+      "keys": 1,
+      "versions": 1,
+      "max_commit_ts": 1
+    }
+  },
+  "pass": true
+}

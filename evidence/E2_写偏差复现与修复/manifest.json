@@ -1,0 +1,18 @@
+{
+  "evidence": "E2_写偏差复现与修复",
+  "created": "2026-12-11T10:07:37+0800",
+  "command": "python run.py --exp 2",
+  "sha256_result": "d70e1756938be45cd7fdf4bfbf9e6244921292ddeff651f9e40d2f0bcc1c147d",
+  "passed": true,
+  "figures": [
+    "arch.png",
+    "asof.png",
+    "commit_latency.png",
+    "crash_cases.png",
+    "recovery_scale.png",
+    "recovery_trace.png",
+    "version_chain.png",
+    "wal_format.png",
+    "write_skew.png"
+  ]
+}

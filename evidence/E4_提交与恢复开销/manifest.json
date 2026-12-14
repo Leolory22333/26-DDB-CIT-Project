@@ -1,0 +1,18 @@
+{
+  "evidence": "E4_提交与恢复开销",
+  "created": "2026-12-11T10:07:47+0800",
+  "command": "python run.py --exp 4",
+  "sha256_result": "5b785567b84592c15c01a540444673809b3be727712829f7c80a6aa6f8428888",
+  "passed": true,
+  "figures": [
+    "arch.png",
+    "asof.png",
+    "commit_latency.png",
+    "crash_cases.png",
+    "recovery_scale.png",
+    "recovery_trace.png",
+    "version_chain.png",
+    "wal_format.png",
+    "write_skew.png"
+  ]
+}

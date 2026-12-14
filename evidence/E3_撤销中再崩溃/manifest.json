@@ -1,0 +1,18 @@
+{
+  "evidence": "E3_撤销中再崩溃",
+  "created": "2026-12-11T10:07:37+0800",
+  "command": "python run.py --exp 3",
+  "sha256_result": "87a8d0b96dbc6370120ed7e9a42a421ea2e245ced17d7de0917d0b6f08daa1e6",
+  "passed": true,
+  "figures": [
+    "arch.png",
+    "asof.png",
+    "commit_latency.png",
+    "crash_cases.png",
+    "recovery_scale.png",
+    "recovery_trace.png",
+    "version_chain.png",
+    "wal_format.png",
+    "write_skew.png"
+  ]
+}
